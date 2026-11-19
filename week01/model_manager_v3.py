@@ -1,7 +1,15 @@
 import json
-import os
-import tempfile
+import os  # 保留旧接口：故障注入测试通过此模块对象替换 fsync/replace。
+import sys
 from pathlib import Path
+
+# 按文件路径动态加载时，Python 不会自动将此目录加入模块搜索路径。
+_module_dir = str(Path(__file__).resolve().parent)
+if _module_dir not in sys.path:
+    sys.path.insert(0, _module_dir)
+
+from model_manager.storage import save_models, load_models
+
 models = [
     {"name": "GPT", "score": 95},
     {"name": "Claude", "score": 88},
@@ -15,38 +23,22 @@ def show_models(models):
         print(f"{model['name']}: {model['score']}分")
 
 
-def add_model(models,name,score):
+def add_model(models, name, score):
+    # 新增 1：名称必须是字符串，且不能是空字符串或纯空白。
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError("模型名称必须是非空字符串")
 
-    models.append({"name": name,"score": score})
-def save_models(models):
-    target = Path("models.json").resolve()
-    temporary_path = None
-    try:
-        # 同目录确保替换发生在同一文件系统；关闭文件后再替换以兼容 Windows。
-        with tempfile.NamedTemporaryFile(
-            mode="w", encoding="utf-8", dir=target.parent,
-            prefix=".models-", suffix=".tmp", delete=False,
-        ) as file:
-            temporary_path = Path(file.name)
-            json.dump(models, file, ensure_ascii=False, indent=4)
-            file.flush()
-            os.fsync(file.fileno())
-        os.replace(temporary_path, target)
-    finally:
-        if temporary_path is not None:
-            temporary_path.unlink(missing_ok=True)
-    print("数据保存成功")
-def load_models():
-    try:
-        with open("models.json", "r", encoding="utf-8") as file:
-            return json.load(file)
-    except FileNotFoundError:
-        print("文件不存在")
-        return []
-    except json.JSONDecodeError as error:
-        raise json.JSONDecodeError(
-            f"models.json JSON 文件格式错误：{error.msg}", error.doc, error.pos
-        ) from error
+    # 新增 2：评分必须是整数或浮点数；bool 是 int 的子类，需要单独排除。
+    if isinstance(score, bool) or not isinstance(score, (int, float)):
+        raise ValueError("评分必须是整数或浮点数，不能是布尔值")
+
+    # 新增 3：评分范围包含 0 和 100。
+    if not 0 <= score <= 100:
+        raise ValueError("评分必须在0到100之间")
+
+    # 原有追加操作：只有全部校验通过后才修改列表。
+    models.append({"name": name, "score": score})
+
 def input_score():
     while True:
         try:
