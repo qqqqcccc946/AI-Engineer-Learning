@@ -23,21 +23,6 @@ def show_models(models):
         print(f"{model['name']}: {model['score']}分")
 
 
-def add_model(models, name, score):
-    # 新增 1：名称必须是字符串，且不能是空字符串或纯空白。
-    if not isinstance(name, str) or not name.strip():
-        raise ValueError("模型名称必须是非空字符串")
-
-    # 新增 2：评分必须是整数或浮点数；bool 是 int 的子类，需要单独排除。
-    if isinstance(score, bool) or not isinstance(score, (int, float)):
-        raise ValueError("评分必须是整数或浮点数，不能是布尔值")
-
-    # 新增 3：评分范围包含 0 和 100。
-    if not 0 <= score <= 100:
-        raise ValueError("评分必须在0到100之间")
-
-    # 原有追加操作：只有全部校验通过后才修改列表。
-    models.append({"name": name, "score": score})
 
 def input_score():
     while True:
