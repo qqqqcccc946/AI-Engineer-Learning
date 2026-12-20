@@ -270,7 +270,6 @@ JSON 安全保存首次测试：
 **当日最终结论：**
 2026-11-03 的 Python 独立考核、JSON 安全保存开发、Codex 协作及 GitHub PR #3 工程交付已完成验收。Git 仓库整理及进度文件推送转入下一学习日。已验收的基础内容不再重复安排。
 
-
 ### 2026-11-07 — Python / JSON 安全加载最终验收
 
 状态：已验收（当前功能与测试范围）
@@ -344,6 +343,58 @@ Pull Request：
 3. 使用 `git add progress.md`，然后 `git diff --cached -- progress.md` 检查即将提交的内容。
 4. 确认无误后 `git commit -m "docs: sync AI engineer learning progress"`。
 5. 核对 `git status -sb`、`git remote -v` 与当前分支的 upstream；再决定是否执行 `git push`。不要未经确认地推送至错误分支或覆盖历史。
+
+
+
+### 2026-12-18｜Model Manager FastAPI 真实集成测试
+
+模块：Python 后端 / FastAPI / pytest
+
+任务：test_list_models_from_json
+
+状态：已验收
+
+文件：
+
+- tests/test_api.py
+- week01/model_manager/api.py
+- week01/model_manager/service.py
+- week01/model_manager/storage.py
+
+完成内容：
+
+- 独立编写真实 JSON 集成测试
+- 使用 tmp_path 创建临时测试目录
+- 使用 json.dumps() 写入真实 JSON 测试数据
+- 使用 monkeypatch.chdir() 切换工作目录
+- 使用 TestClient 请求 GET /api/models
+- 验证 API → Service → Storage 完整调用链
+- 验证 HTTP 200 和 JSON 响应内容
+
+真实测试命令：
+python -m pytest tests/test_api.py -v
+
+真实测试结果：
+3 passed in 0.55s
+
+验证范围：
+
+- 正常模型列表 Mock 测试
+- 空模型列表 Mock 测试
+- 真实 JSON 文件读取集成测试
+
+未验证：
+
+- JSON 文件损坏时的 API 行为
+- 文件不存在时的真实集成测试
+- 不同工作目录下的数据路径稳定性
+- 整个项目的完整 pytest 回归
+
+遗留问题：
+
+- 完善 Storage 文件路径管理
+- 补充异常与边界测试
+- 执行完整项目回归
 
 ---
 
