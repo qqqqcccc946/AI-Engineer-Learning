@@ -37,3 +37,4 @@ def load_models():
         raise json.JSONDecodeError(
             f"models.json JSON 文件格式错误：{error.msg}", error.doc, error.pos
         ) from error
+    
