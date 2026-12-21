@@ -6,5 +6,5 @@ app = FastAPI()
 @app.get("/api/models")
 
 def list_models():
-  modelsr=get_all_models()
-  return modelsr
+  models=get_all_models()
+  return models

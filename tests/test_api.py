@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 import week01.model_manager.api as api
 import json
+from pathlib import Path
 
 def test_list_models(monkeypatch):
     expected = [
@@ -57,3 +58,14 @@ def test_list_models_from_json(tmp_path, monkeypatch):
     response=client.get("/api/models")
     assert response.status_code == 200
     assert response.json() == expected
+
+def test_list_models_file_missing(tmp_path, monkeypatch):
+    file_path=tmp_path/"models.json"
+    file_path=Path("models.json")
+    if not file_path.exists():
+        monkeypatch.chdir(tmp_path)
+        client=TestClient(api.app)
+        response=client.get("/api/models")
+        assertresponse.status_code==200
+        assert response.json()==[]
+        assert file_path.exists()
