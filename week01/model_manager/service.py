@@ -18,3 +18,4 @@ def add_model(models:list[ModelRecord], name:str, score:int|float) -> None:
 def get_all_models() -> list[ModelRecord]:
     models=load_models()
     return models
+
