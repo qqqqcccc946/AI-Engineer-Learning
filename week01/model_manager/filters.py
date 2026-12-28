@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from .service import ModelRecord
+from .models import ModelRecord
 
 
 @dataclass

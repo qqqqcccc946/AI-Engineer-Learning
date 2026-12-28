@@ -1,3 +1,9 @@
+# 早期学习记录（归档）
+
+> 继续学习请打开[统一学习档案](learning/README.md)。以下内容保留原始进度、旧计划与历史证据。当前求职项目待定，选题见[新版路线](learning/ROADMAP.md)。
+
+---
+
 # AI Engineer Learning — 统一进度档案
 
 > **更新日期：2026-10-29（Asia/Singapore）**

@@ -1,9 +1,5 @@
 from .storage import load_models
-from typing import TypedDict
-
-class ModelRecord(TypedDict):
-    name:str
-    score:int|float
+from .models import ModelRecord
 def add_model(models:list[ModelRecord], name:str, score:int|float) -> None:
    if not isinstance(name,str) or not name.strip():
         raise ValueError("模型名称必须是非空字符串")
